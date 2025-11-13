@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRM Dashboard</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>CRM Dashboard</h1>
+      <div class="header-actions">
+        <button id="exportContacts" class="primary">Export CSV</button>
+        <label class="import-label">
+          <input type="file" id="importFile" accept=".csv,text/csv" />
+          <span>Import CSV</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats-card">
+        <h2>Overview</h2>
+        <div class="stats-grid">
+          <article>
+            <h3>Total Contacts</h3>
+            <p id="totalContacts">0</p>
+          </article>
+          <article>
+            <h3>Recently Added</h3>
+            <p id="recentContact">—</p>
+          </article>
+          <article>
+            <h3>Last Synced</h3>
+            <p id="lastSynced">Not synced</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <h2>Add / Edit Contact</h2>
+        <form id="contactForm">
+          <input type="hidden" id="contactId" />
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input type="text" id="name" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-row">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="+1 555-555-5555" />
+          </div>
+          <div class="form-row">
+            <label for="company">Company</label>
+            <input type="text" id="company" />
+          </div>
+          <div class="form-row">
+            <label for="tags">Tags (comma separated)</label>
+            <input type="text" id="tags" placeholder="vip, warm-lead" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="primary">Save Contact</button>
+            <button type="reset" id="resetForm" class="secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="table-card">
+        <div class="table-header">
+          <h2>Contact List</h2>
+          <input type="search" id="searchInput" placeholder="Search contacts..." />
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Company</th>
+              <th>Tags</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="contactTableBody">
+            <tr>
+              <td colspan="6" class="empty">No contacts yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <template id="contactRowTemplate">
+      <tr>
+        <td data-field="name"></td>
+        <td data-field="email"></td>
+        <td data-field="phone"></td>
+        <td data-field="company"></td>
+        <td data-field="tags"></td>
+        <td class="actions">
+          <button data-action="edit" class="link">Edit</button>
+          <button data-action="delete" class="link danger">Delete</button>
+        </td>
+      </tr>
+    </template>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
